@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Investment Dashboard</title>
+<meta name="claude:search" content="A personal investment dashboard where you type in your holdings by hand, see totals, profit and an allocation pie, and save each day to a green and red calendar. Portfolio tracker.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+:root{--bg:#f3f6f5;--card:#fff;--text:#14231f;--muted:#5d6f69;--line:#d8e1de;--accent:#155e52;--up:#2e9e5b;--down:#d14b4b;--none:#e3e9e7;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1917;--card:#172421;--text:#e6efec;--muted:#94a8a2;--line:#2b3d38;--accent:#5cc2ad;--none:#263733;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1917;--card:#172421;--text:#e6efec;--muted:#94a8a2;--line:#2b3d38;--accent:#5cc2ad;--none:#263733;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1,h2{margin:0 0 8px}h2{font-size:1.1rem}
+button,.btn,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button,.btn{cursor:pointer}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--card)}
+section,#platforms>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px}
+.stats b{display:block;font-size:1.8rem;font-variant-numeric:tabular-nums}
+.stats span,.hint{color:var(--muted);font-size:.9rem}
+.split{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.split>div{min-width:0}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.pie-wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+#pie{width:150px;height:150px;border-radius:50%;background:var(--none)}
+ul{list-style:none;padding:0;margin:0}
+li i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.scroll{overflow-x:auto}
+#calendar{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;width:max-content;padding:3px}
+#calendar button{padding:0;border:0;border-radius:2px;background:var(--none)}
+#calendar .up{background:var(--up)}#calendar .down{background:var(--down)}#calendar .flat{background:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-bottom:8px}
+th,td{text-align:left;padding:4px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:.85rem;color:var(--muted)}
+td input{width:100%;min-width:105px}
+.pos{color:var(--up)}.neg{color:var(--down)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px}
+@media(max-width:600px){input{font-size:16px}.stats b{font-size:1.4rem}}
+@media(max-width:700px){
+header,main{padding:10px}section,#platforms>div{padding:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats>div:first-child{grid-column:1/-1}
+table,tbody,tr,td{display:block;width:100%}thead{display:none}
+tr{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:10px}
+td{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;white-space:normal}
+td::before{content:attr(data-label);color:var(--muted);font-size:.85rem;flex:1}
+td input{width:55%;min-width:0}
+td:last-child{justify-content:flex-end}
+button,.btn,input{min-height:40px}
+#calendar{grid-template-rows:repeat(7,18px);grid-auto-columns:18px}
+#calendar button{min-height:0}
+}
+:root{--bg:#eef3f1;--line:#e0e8e5;--hero:#10493f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1413;--card:#14201e;--text:#e8f1ee;--muted:#93a9a3;--line:#263734;--accent:#62d0b8;--none:#22332f;--hero:#123f37}}
+:root[data-theme="dark"]{--bg:#0c1413;--card:#14201e;--text:#e8f1ee;--muted:#93a9a3;--line:#263734;--accent:#62d0b8;--none:#22332f;--hero:#123f37}
+body{font-family:Manrope,system-ui,sans-serif}
+h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}h2{font-weight:800}
+section,#platforms>div{border:0;border-radius:18px;padding:22px}
+button,.btn{border-radius:999px;padding:7px 16px;font-weight:600}
+input{border-radius:10px;background:var(--bg);border-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.stats{background:var(--hero);color:#fff;padding:28px}
+.stats>div:nth-child(2){order:-1;flex-basis:100%;grid-column:1/-1}
+.stats>div:first-child{grid-column:auto}
+.stats span{color:#b9d8d0}
+.stats b{font-weight:800;letter-spacing:-.02em}
+.stats>div:nth-child(2) b{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.15}
+.stats b .pos{color:#7ee2a2}.stats b .neg{color:#ffa3a3}
+#pie{-webkit-mask:radial-gradient(circle,transparent 56%,#000 57%);mask:radial-gradient(circle,transparent 56%,#000 57%)}
+#platforms>div{border-top:5px solid}
+#platforms>div:nth-child(1){border-color:#2f80c9}#platforms>div:nth-child(2){border-color:#d99a2b}
+#platforms>div:nth-child(3){border-color:#8a63c7}#platforms>div:nth-child(4){border-color:#1f9e89}
+[data-del]{color:var(--muted);background:none;border-color:transparent;font-size:.85rem}
+[data-add]{color:var(--accent)}
+@media(max-width:700px){tr{background:var(--card);border-radius:14px;padding:12px}section,#platforms>div{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Investments</h1>
+  <div>
+    <button id="export">Download data.json</button>
+    <label class="btn">Import data<input type="file" id="import" accept=".json" hidden></label>
+  </div>
+</header>
+<main>
+  <section id="summary" class="stats"></section>
+
+  <section class="split">
+    <div>
+      <h2>Allocation</h2>
+      <div class="pie-wrap"><div id="pie"></div><ul id="legend"></ul></div>
+    </div>
+    <div>
+      <h2>Daily performance</h2>
+      <p class="hint">Update your values, then save the day. Colour shows the change in profit since the previous saved day, so new deposits do not count as gains.</p>
+      <p><input type="date" id="day" aria-label="Day"> <button id="save" class="primary">Save day</button> <span id="msg" role="status"></span></p>
+      <div class="scroll" id="calScroll"><div id="calendar"></div></div>
+      <p id="detail" class="hint">Select a day to see its values.</p>
+    </div>
+  </section>
+
+  <div id="platforms"></div>
+</main>
+<dialog id="dialog"><form method="dialog"><p id="question"></p><button value="yes" class="primary">Yes</button> <button value="no">Cancel</button></form></dialog>
+<script>
+const KEY = 'investmentDashboard';
+const num = v => Number(v) || 0;
+const today = () => new Date().toLocaleDateString('en-CA');
+const eur = v => v.toLocaleString('en-IE', { style: 'currency', currency: 'EUR' });
+const signed = v => `<span class="${v < 0 ? 'neg' : 'pos'}">${v > 0 ? '+' : ''}${eur(v)}</span>`;
+const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+// Via Invest: simple interest over 365 days, stops at the end date
+function interest(r, until) {
+  if (!r.start) return 0;
+  const end = r.end && r.end < until ? r.end : until;
+  const days = Math.max(0, (new Date(end) - new Date(r.start)) / 864e5);
+  return num(r.amount) * num(r.rate) / 100 * days / 365;
+}
+const closed = r => r.earned !== undefined && r.earned !== '';
+
+// cols: [key, label, input type]. calc returns invested, value and realised profit
+const PLATFORMS = [
+  { id: 't212', name: 'Trading212', color: '#2f80c9',
+    cols: [['pie','Pie','text'],['asset','Stock / ETF','text'],['shares','Shares','number'],['avg','Average price, all shares (EUR)','number'],['value','Current value (EUR)','number']],
+    calc: r => ({ invested: num(r.avg), value: num(r.value) }) },
+  { id: 'tr', name: 'Trade Republic', color: '#d99a2b',
+    cols: [['name','Wallet','text'],['rate','Annual rate (%)','number'],['deposited','Deposited (EUR)','number'],['value','Current value (EUR)','number']],
+    calc: r => ({ invested: num(r.deposited), value: num(r.value) }),
+    extra: ['Yearly interest (est.)', r => eur(num(r.value) * num(r.rate) / 100)] },
+  { id: 'rh', name: 'Robinhood', color: '#8a63c7',
+    cols: [['asset','Crypto','text'],['qty','Quantity','number'],['avg','Average price (EUR)','number'],['price','Current price (EUR)','number']],
+    calc: r => ({ invested: num(r.qty) * num(r.avg), value: num(r.qty) * num(r.price) }) },
+  { id: 'via', name: 'Via Invest', color: '#1f9e89',
+    cols: [['name','Security','text'],['amount','Amount (EUR)','number'],['rate','Annual rate (%)','number'],['start','Start','date'],['end','End','date'],['earned','Earned when closed (EUR)','number']],
+    calc: (r, day) => closed(r)
+      ? { invested: 0, value: 0, realised: num(r.earned) }
+      : { invested: num(r.amount), value: num(r.amount) + interest(r, day) },
+    extra: ['Term / expected interest', r => r.start && r.end
+      ? `${Math.round((new Date(r.end) - new Date(r.start)) / 864e5)} days / ${eur(interest(r, r.end))}` : '-'] }
+];
+
+const empty = () => ({ rows: { t212: [], tr: [], rh: [], via: [] }, history: {} });
+let data = empty();
+try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch {}
+const persist = () => { data.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { $('msg').textContent = 'Could not save in this browser. Export a backup.'; } };
+const ask = text => new Promise(done => {
+  const d = $('dialog'); $('question').textContent = text; d.returnValue = '';
+  d.onclose = () => done(d.returnValue === 'yes'); d.showModal();
+});
+const $ = id => document.getElementById(id);
+
+function totals(p, day = today()) {
+  return data.rows[p.id].reduce((t, r) => {
+    const c = p.calc(r, day);
+    t.invested += c.invested; t.value += c.value;
+    t.profit += c.value - c.invested + (c.realised || 0);
+    return t;
+  }, { invested: 0, value: 0, profit: 0 });
+}
+
+function rowCells(p, r) {
+  const c = p.calc(r, today());
+  const profit = c.value - c.invested + (c.realised || 0);
+  return (p.extra ? `<td data-label="${p.extra[0]}">${p.extra[1](r)}</td>` : '') +
+    `<td data-label="Invested">${eur(c.invested)}</td><td data-label="Value">${eur(c.value)}</td><td data-label="Profit">${signed(profit)}</td>`;
+}
+
+function renderTables() {
+  $('platforms').innerHTML = PLATFORMS.map(p => `<div>
+    <h2>${p.name}</h2><p id="sum-${p.id}" class="hint"></p>
+    <div class="scroll"><table><thead><tr>${p.cols.map(c => `<th>${c[1]}</th>`).join('')}${p.extra ? `<th>${p.extra[0]}</th>` : ''}<th>Invested</th><th>Value</th><th>Profit</th><th></th></tr></thead>
+    <tbody>${data.rows[p.id].map((r, i) => `<tr data-p="${p.id}" data-i="${i}">${p.cols.map(([k, label, type]) =>
+      `<td data-label="${label}"><input type="${type}" ${type === 'number' ? 'step="any"' : ''} data-k="${k}" aria-label="${label}" value="${esc(r[k])}"></td>`).join('')}
+      ${rowCells(p, r)}<td><button data-del>Remove</button></td></tr>`).join('')}</tbody></table></div>
+    <button data-add="${p.id}">Add entry</button></div>`).join('');
+}
+
+function renderSummary() {
+  const all = PLATFORMS.map(p => ({ p, ...totals(p) }));
+  const sum = k => all.reduce((s, t) => s + t[k], 0);
+  const value = sum('value');
+  $('summary').innerHTML = [['Total invested', eur(sum('invested'))], ['Current value', eur(value)], ['Profit / loss', signed(sum('profit'))]]
+    .map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('');
+  let at = 0;
+  const slices = all.map(t => { const from = at; at += value ? t.value / value * 100 : 0; return `${t.p.color} ${from}% ${at}%`; });
+  $('pie').style.background = value ? `conic-gradient(${slices})` : '';
+  $('legend').innerHTML = all.map(t => `<li><i style="background:${t.p.color}"></i>${t.p.name}: ${eur(t.value)} (${value ? (t.value / value * 100).toFixed(1) : 0}%)</li>`).join('');
+  all.forEach(t => $('sum-' + t.p.id).innerHTML = `Invested ${eur(t.invested)}, value ${eur(t.value)}, profit ${signed(t.profit)}`);
+}
+
+function change(day) {
+  const days = Object.keys(data.history).sort();
+  const prev = days[days.indexOf(day) - 1];
+  return prev ? data.history[day].profit - data.history[prev].profit : null;
+}
+
+function renderCalendar() {
+  const d = new Date(); d.setHours(12);
+  d.setDate(d.getDate() - 364 - ((d.getDay() + 6) % 7)); // start on a Monday, one year back
+  let html = '';
+  for (let key = d.toLocaleDateString('en-CA'); key <= today(); d.setDate(d.getDate() + 1), key = d.toLocaleDateString('en-CA')) {
+    const c = data.history[key] ? change(key) : undefined;
+    const cls = c === undefined ? '' : c === null || Math.abs(c) < 0.005 ? 'flat' : c > 0 ? 'up' : 'down';
+    html += `<button class="${cls}" data-day="${key}" title="${key}" aria-label="${key}"></button>`;
+  }
+  $('calendar').innerHTML = html;
+  $('calScroll').scrollLeft = 9999;
+}
+
+$('platforms').addEventListener('change', e => {
+  const tr = e.target.closest('tr');
+  const p = PLATFORMS.find(x => x.id === tr.dataset.p);
+  const r = data.rows[p.id][tr.dataset.i];
+  r[e.target.dataset.k] = e.target.value;
+  persist();
+  while (tr.children.length > p.cols.length + 1) tr.children[p.cols.length].remove();
+  tr.lastElementChild.insertAdjacentHTML('beforebegin', rowCells(p, r));
+  renderSummary();
+});
+
+$('platforms').addEventListener('click', async e => {
+  const add = e.target.dataset.add;
+  const del = e.target.closest('tr');
+  if (add) data.rows[add].push({});
+  else if ('del' in e.target.dataset && await ask('Remove this entry?')) {
+    const tr = del;
+    data.rows[tr.dataset.p].splice(tr.dataset.i, 1);
+  } else return;
+  persist(); renderTables(); renderSummary();
+});
+
+$('save').onclick = () => {
+  const day = $('day').value;
+  if (!day || day > today()) return $('msg').textContent = 'Choose today or a past day.';
+  const t = PLATFORMS.map(p => totals(p, day));
+  data.history[day] = {
+    value: t.reduce((s, x) => s + x.value, 0),
+    profit: t.reduce((s, x) => s + x.profit, 0),
+    platforms: Object.fromEntries(PLATFORMS.map((p, i) => [p.name, t[i].value]))
+  };
+  persist(); renderCalendar();
+  $('msg').textContent = 'Saved ' + day;
+};
+
+$('calendar').onclick = e => {
+  const day = e.target.dataset.day;
+  if (!day) return;
+  const h = data.history[day];
+  if (!h) return $('detail').textContent = `${day}: nothing saved.`;
+  const c = change(day);
+  $('detail').innerHTML = `${day}: total ${eur(h.value)}${c === null ? '' : ', change ' + signed(c)}. ` +
+    Object.entries(h.platforms).map(([n, v]) => `${esc(n)} ${eur(num(v))}`).join(', ');
+};
+
+$('export').onclick = async () => {
+  const filename = 'data.json';
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const downloads = window.claude?.use ? await window.claude.use('downloads') : null;
+  if (downloads) {
+    try { await downloads.save({ filename, data: blob }); } catch { $('msg').textContent = 'Backup not saved.'; }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+$('import').onchange = async e => {
+  try {
+    const next = JSON.parse(await e.target.files[0].text());
+    if (!next.history || !PLATFORMS.every(p => Array.isArray(next.rows?.[p.id]))) throw 0;
+    if (!await ask('Replace the current data with this backup?')) return;
+    data = next; persist(); renderTables(); renderSummary(); renderCalendar();
+  } catch { $('msg').textContent = 'This file is not a valid backup.'; }
+  finally { e.target.value = ''; }
+};
+
+$('day').value = today();
+renderTables(); renderSummary(); renderCalendar();
+
+// Load data.json from the repository when it is newer than this browser's copy
+fetch('data.json', { cache: 'no-store' })
+  .then(res => res.ok ? res.json() : null)
+  .then(file => {
+    if (!file?.history || !PLATFORMS.every(p => Array.isArray(file.rows?.[p.id]))) return;
+    if ((file.updatedAt || 0) <= (data.updatedAt || 0)) return;
+    data = file;
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+    renderTables(); renderSummary(); renderCalendar();
+  })
+  .catch(() => { $('msg').textContent = 'Could not load data.json.'; });
+</script>
+</body>
+</html>
