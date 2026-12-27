@@ -3,13 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Investment Dashboard</title>
+<title>Investment Dashboard - Toolbox style</title>
 <meta name="claude:search" content="A personal investment dashboard where you type in your holdings by hand, see totals, profit and an allocation pie, and save each day to a green and red calendar. Portfolio tracker.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
 :root{--bg:#f3f6f5;--card:#fff;--text:#14231f;--muted:#5d6f69;--line:#d8e1de;--accent:#155e52;--up:#2e9e5b;--down:#d14b4b;--none:#e3e9e7;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1917;--card:#172421;--text:#e6efec;--muted:#94a8a2;--line:#2b3d38;--accent:#5cc2ad;--none:#263733;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1917;--card:#172421;--text:#e6efec;--muted:#94a8a2;--line:#2b3d38;--accent:#5cc2ad;--none:#263733;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
 header,main{max-width:1100px;margin:auto;padding:16px}
@@ -55,9 +52,7 @@ button,.btn,input{min-height:40px}
 
 }
 :root{--bg:#eef3f1;--line:#e0e8e5;--hero:#10493f}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1413;--card:#14201e;--text:#e8f1ee;--muted:#93a9a3;--line:#263734;--accent:#62d0b8;--none:#22332f;--hero:#123f37}}
-:root[data-theme="dark"]{--bg:#0c1413;--card:#14201e;--text:#e8f1ee;--muted:#93a9a3;--line:#263734;--accent:#62d0b8;--none:#22332f;--hero:#123f37}
-body{font-family:Manrope,system-ui,sans-serif}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}h2{font-weight:800}
 section,#platforms>div{border:0;border-radius:18px;padding:22px}
 button,.btn{border-radius:999px;padding:7px 16px;font-weight:600}
@@ -118,13 +113,93 @@ header button,header .btn{display:inline-flex;align-items:center;justify-content
 .item time{min-width:44px;text-align:center;font-weight:800;line-height:1.1;background:var(--bg);border-radius:10px;padding:6px}
 .item time small{display:block;font-weight:400;color:var(--muted)}
 .item .who{flex:1}
+
+/* Toolbox: bold editorial */
+:root{--bg:#fff;--card:#fff;--text:#000;--muted:#555;--line:#d9d9d9;--accent:#000;--none:#e8e8e8;--sig:#ff4b2b;--up:#137a3d;--down:#c22a12;color-scheme:light}
+body{background:#fff;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,.btn,input,table,.stats,ul,.hint,td::before{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{background:linear-gradient(transparent 62%,var(--sig) 62%)}
+header{max-width:none;background:#fff;border-bottom:3px solid #000;padding:28px max(16px,calc((100% - 1068px)/2)) 24px;align-items:flex-end}
+h1{font:700 clamp(36px,10vw,56px)/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.035em;margin:0}
+h2{display:inline-block;font:700 1.6rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.025em;background:linear-gradient(transparent 58%,var(--sig) 58%);margin-bottom:12px}
+main{padding-top:24px}
+section,#platforms>div,#platforms>div:nth-child(n){border:2px solid #000;border-radius:4px;box-shadow:5px 5px 0 #000;margin-bottom:21px}
+section.stats{background:#fff;color:#000}
+.stats span{color:#000;font-weight:700}
+.stats b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.stats b .pos,.stats b .neg{color:#000}
+button,.btn,.primary{background:#fff;color:#000;border:2px solid #000;border-radius:4px;font-weight:700}
+.primary,[data-add]{background:#000;color:#fff;box-shadow:3px 3px 0 var(--sig)}
+button:active,.btn:active{transform:translate(2px,2px);box-shadow:none}
+[data-del]{color:var(--muted);background:none;border-color:transparent}
+input{background:#fff;border:2px solid #000;border-radius:4px}
+th{color:#000;font-weight:700;border-bottom:2px solid #000}
+dialog{border:2px solid #000;border-radius:4px;box-shadow:5px 5px 0 #000}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+li i{border:1px solid #000}
+#calendar button{border-radius:1px}
+@media(max-width:700px){header{padding:20px 16px}tr{border:2px solid #000;border-radius:4px}td{border:0}}
+
+.entry{border:2px solid #000;border-radius:4px}
+select{background:#fff;color:#000;border:2px solid #000;border-radius:4px;font-family:system-ui,sans-serif}
+.item,.tiles,.dhead,#monthSum,.rank,.bars,#calendar{font-family:system-ui,sans-serif}
+.item{border-bottom:1px solid #000}
+.item time{background:#fff;border:2px solid #000;border-radius:4px}
+.tiles>div{background:#fff;border:2px solid #000;border-radius:4px}
+.tiles b{font:700 1.2rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.bars i,.rank i{background:var(--sig);border:1px solid #000;border-radius:0}
+.month b,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.2rem}
+#calendar button{border-radius:4px;box-shadow:none}
+#calendar .we{border-color:var(--none)}
+#calendar .now{border-color:var(--sig)}#calendar .sel{border-color:#000;box-shadow:3px 3px 0 var(--sig)}
+#divOpen,#divToggle{margin-right:8px}
+[hidden]{display:none!important}
+
+/* Cobalt ledger */
+:root{--bg:#eef1fb;--text:#141a3d;--muted:#566089;--line:#d5daf0;--none:#e3e7f6;--sig:#ffc53d;--blue:#2440c9}
+body{background:var(--bg);color:var(--text)}
+header{background:transparent;color:var(--text);border-bottom:0}
+h1{background:linear-gradient(transparent 66%,var(--sig) 66%);color:var(--text)}
+main{position:relative}
+h2,h3{color:var(--text)}
+h2{background:linear-gradient(transparent 66%,var(--sig) 66%)}
+section,#platforms>div,#platforms>div:nth-child(n){border:2px solid var(--text);border-radius:16px;box-shadow:0 5px 0 var(--text);margin-bottom:24px}
+section.stats{background:var(--text);color:#fff}
+.stats span{color:#c3caf5}
+.stats>div:nth-child(2) b{color:var(--sig);font-size:clamp(2.6rem,11vw,4.2rem);letter-spacing:-.04em}
+.stats b .pos{color:#6ff0a8}.stats b .neg{color:#ff9d94}
+#platforms>div h2{display:block;margin:-22px -22px 14px;padding:14px 22px;border-bottom:2px solid var(--text);border-radius:14px 14px 0 0;background:#ff4b2b}
+#platforms>div:nth-child(2) h2{background:#ffb000}
+#platforms>div:nth-child(3) h2{background:#ff6fae}
+#platforms>div:nth-child(4) h2{background:#19c98b}
+@media(max-width:700px){#platforms>div h2{margin:-16px -16px 12px;padding:12px 16px}}
+button,.btn{border-color:var(--text);border-radius:999px;color:var(--text)}
+.primary,[data-add]{background:var(--sig);color:var(--text);box-shadow:0 3px 0 var(--text)}
+[data-del]{border-color:transparent}
+input,select,.entry,.tiles>div,.item time{border-color:var(--text);border-radius:10px}
+.bars i,.rank i{background:var(--blue);border:0;border-radius:4px}
+:focus-visible{outline-color:var(--blue)}
+h1,h2{background-image:none!important}
+:root{--bg:#fff;--text:#000;--muted:#555;--line:#d9d9d9;--none:#ececec;--blue:#000}
+section.stats{background:#000}
+.stats span{color:#ccc}
+.stats>div:nth-child(2) b{color:#fff}
+
+.stats b{text-shadow:none}
+.primary{border-radius:999px}
+dialog{width:min(340px,calc(100% - 40px));padding:24px;border:2px solid #000;border-radius:16px;box-shadow:0 5px 0 #000}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+#question{margin:0 0 20px;font-size:1.15rem;font-weight:700;text-align:center;outline:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog button{min-height:46px;border:2px solid #000;border-radius:999px;box-shadow:none}
+dialog .primary{background:#000;color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
 <header>
   <h1>Investments</h1>
   <div>
-    <button id="reset">Reset</button>
+    <button id="refresh">Refresh</button>
     <button id="export">Download data.json</button>
     <label class="btn">Import data<input type="file" id="import" accept=".json" hidden></label>
   </div>
@@ -138,9 +213,7 @@ header button,header .btn{display:inline-flex;align-items:center;justify-content
       <div class="pie-wrap"><div id="pie"></div><ul id="legend"></ul></div>
     </div>
     <div>
-      <h2>Daily performance</h2>
-      <p class="hint">Update your values, then save the day. Colour shows the change in profit since the previous saved day, so new deposits do not count as gains.</p>
-      <p><input type="date" id="day" aria-label="Day"> <button id="save" class="primary">Save day</button> <span id="msg" role="status"></span></p>
+      <p id="msg" role="status"></p>
       <div class="month"><button id="prev" aria-label="Previous month">&lsaquo;</button><b id="monthName"></b><button id="next" aria-label="Next month">&rsaquo;</button></div>
       <p id="monthSum" class="hint"></p>
       <div id="calendar"></div>
@@ -165,7 +238,7 @@ header button,header .btn{display:inline-flex;align-items:center;justify-content
   </section>
   <div id="platforms"></div>
 </main>
-<dialog id="dialog"><form method="dialog"><p id="question"></p><button value="yes" class="primary">Yes</button> <button value="no">Cancel</button></form></dialog>
+<dialog id="dialog"><form method="dialog"><p id="question" tabindex="-1" autofocus></p><div class="actions"><button value="no">Cancel</button><button value="yes" id="yes" class="primary"></button></div></form></dialog>
 <script>
 const KEY = 'investmentDashboard';
 const num = v => Number(v) || 0;
@@ -185,22 +258,17 @@ const has = v => v !== undefined && v !== '';
 
 // cols: [key, label, input type]. calc returns invested, value and realised profit
 const PLATFORMS = [
-  { id: 't212', name: 'Trading212', color: '#2f80c9',
-    cols: [['pie','Pie','text'],['asset','Stock / ETF','text'],['shares','Shares','number'],['avg','Average price per share (EUR)','number'],['currency','Asset currency','select',['EUR','USD','GBP','GBX (pence)']],['price','Current price per share (asset currency)','number'],['fx','EUR for 1 USD or 1 GBP','number'],['total','Value in EUR (optional, overrides)','number']],
-    calc: r => {
-      const pence = r.currency === 'GBX (pence)';
-      const rate = !r.currency || r.currency === 'EUR' ? 1 : num(r.fx);
-      return { invested: num(r.shares) * num(r.avg),
-        value: has(r.total) ? num(r.total) : num(r.shares) * num(r.price) / (pence ? 100 : 1) * rate };
-    } },
-  { id: 'tr', name: 'Trade Republic', color: '#d99a2b',
+  { id: 't212', name: 'Trading212', color: '#ff4b2b',
+    cols: [['pie','Pie','text'],['asset','Stock / ETF','text'],['shares','Shares','number'],['avg','Average price per share (EUR)','number'],['total','Current value (EUR)','number']],
+    calc: r => ({ invested: num(r.shares) * num(r.avg), value: num(r.total) }) },
+  { id: 'tr', name: 'Trade Republic', color: '#ffb000',
     cols: [['name','Wallet','text'],['rate','Annual rate (%)','number'],['deposited','Deposited (EUR)','number'],['value','Current value (EUR)','number']],
     calc: r => ({ invested: num(r.deposited), value: num(r.value) }),
     extra: ['Yearly interest (est.)', r => eur(num(r.value) * num(r.rate) / 100)] },
-  { id: 'rh', name: 'Robinhood', color: '#8a63c7',
+  { id: 'rh', name: 'Robinhood', color: '#ff6fae',
     cols: [['asset','Crypto','text'],['qty','Quantity','number'],['avg','Avg cost (EUR)','number'],['value','Value (EUR)','number']],
     calc: r => ({ invested: num(r.qty) * num(r.avg), value: has(r.value) ? num(r.value) : num(r.qty) * num(r.price) }) },
-  { id: 'via', name: 'Via Invest', color: '#1f9e89',
+  { id: 'via', name: 'Via Invest', color: '#19c98b',
     cols: [['type','Type','select',['Investment','Deposit']],['name','Security','text'],['amount','Amount (EUR)','number'],['rate','Annual rate (%)','number'],['start','Start','date'],['end','End','date'],['earned','Earned (EUR)','number']],
     calc: (r, day) => {
       // Deposits are your money. Investments reuse it, so they only add their profit
@@ -216,7 +284,8 @@ const empty = () => ({ rows: { t212: [], tr: [], rh: [], via: [] }, history: {} 
 let data = empty();
 try { data = JSON.parse(localStorage.getItem(KEY)) || data; } catch {}
 const persist = () => { data.updatedAt = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { $('msg').textContent = 'Could not save in this browser. Export a backup.'; } };
-const ask = text => new Promise(done => {
+const ask = (text, yes = 'Delete') => new Promise(done => {
+  $('yes').textContent = yes;
   const d = $('dialog'); $('question').textContent = text; d.returnValue = '';
   d.onclose = () => done(d.returnValue === 'yes'); d.showModal();
 });
@@ -225,7 +294,18 @@ const $ = id => document.getElementById(id);
 let selected = null, editing = null; // editing: { day, p, i }, day null = platform section
 const rowsFor = day => !day || day === today() ? data.rows : data.history[day]?.rows;
 const blank = r => !Object.entries(r).some(([k, v]) => k !== 'type' && k !== 'currency' && v !== '');
-for (const k in data.rows) data.rows[k] = data.rows[k].filter(r => !blank(r));
+function tidy() {
+  const sets = [data.rows, ...Object.values(data.history).map(h => h.rows).filter(Boolean)];
+  for (const rows of sets) for (const r of rows.t212) {
+    if (!has(r.total) && has(r.price)) {
+      const rate = !r.currency || r.currency === 'EUR' ? 1 : num(r.fx);
+      r.total = (num(r.shares) * num(r.price) / (r.currency === 'GBX (pence)' ? 100 : 1) * rate).toFixed(2);
+    }
+    delete r.price; delete r.fx; delete r.currency;
+  }
+  for (const k in data.rows) data.rows[k] = data.rows[k].filter(r => !blank(r));
+}
+tidy();
 
 function totals(p, day = today(), rows = data.rows) {
   return rows[p.id].reduce((t, r) => {
@@ -264,7 +344,7 @@ function computed(p, r, day) {
 
 function form(p, i, day) {
   const r = rowsFor(day)[p.id][i];
-  return `<div class="entry" data-p="${p.id}" data-i="${i}" data-day="${day || ''}">${p.cols.map(([k, label, type, options]) =>
+  return `<div class="entry" data-p="${p.id}" data-i="${i}" data-day="${day || ''}">${p.cols.filter(c => !(p.id === 'via' && r.type === 'Deposit') || c[0] === 'type' || c[0] === 'amount').map(([k, label, type, options]) =>
     `<label><span>${label}</span>${type === 'select'
       ? `<select data-k="${k}">${options.map(o => `<option${r[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`
       : `<input type="${type}" ${type === 'number' ? 'step="any"' : ''} data-k="${k}" value="${esc(r[k])}">`}</label>`).join('')}
@@ -273,10 +353,18 @@ function form(p, i, day) {
 
 const isEditing = (day, id, i) => editing && editing.day === day && editing.p === id && editing.i === i;
 
+function item(p, r, i, day) {
+  if (isEditing(day, p.id, i)) return form(p, i, day);
+  const v = p.calc(r, day || today());
+  return `<div class="item" data-p="${p.id}" data-i="${i}" data-day="${day || ''}">
+    <span><b>${esc(r.type === 'Deposit' ? 'Deposit' : r.asset || r.name || r.pie || 'Unnamed')}</b><br><small>${day ? p.name + ', ' : ''}${eur(p.id === 'via' ? num(r.amount) : v.value)}, profit ${signed(v.value - v.invested)}</small></span>
+    <span><button data-edit>Edit</button> <button data-del>Delete</button></span></div>`;
+}
+
 function renderTables() {
   $('platforms').innerHTML = PLATFORMS.map(p => `<div>
     <h2>${p.name}</h2><p id="sum-${p.id}" class="hint"></p>
-    ${editing && !editing.day && editing.p === p.id ? form(p, editing.i, null) : ''}
+    ${data.rows[p.id].map((r, i) => item(p, r, i, null)).join('')}
     <button data-add="${p.id}">Add entry</button></div>`).join('');
 }
 
@@ -286,13 +374,7 @@ function renderDay() {
   const c = h ? change(day) : null;
   $('detail').innerHTML = `<b>${day}</b>` + (h ? `: total ${eur(h.value)}${c === null ? '' : ', change ' + signed(c)}` : '') +
     (rows ? '' : h ? '. Entry details were not stored for this day.' : ': nothing saved.');
-  $('entries').innerHTML = !rows ? '' : PLATFORMS.map(p => rows[p.id].map((r, i) => {
-    if (isEditing(day, p.id, i)) return form(p, i, day);
-    const v = p.calc(r, day);
-    return `<div class="item" data-p="${p.id}" data-i="${i}" data-day="${day}">
-      <span><b>${esc(r.asset || r.name || r.pie || (r.type === 'Deposit' ? 'Deposit' : 'Unnamed'))}</b><br><small>${p.name}, ${eur(p.id === 'via' ? num(r.amount) : v.value)}, profit ${signed(v.value - v.invested + (v.realised || 0))}</small></span>
-      <span><button data-edit>Edit</button> <button data-del>Delete</button></span></div>`;
-  }).join('')).join('');
+  $('entries').innerHTML = !rows ? '' : PLATFORMS.map(p => rows[p.id].map((r, i) => item(p, r, i, day)).join('')).join('');
 }
 
 const renderAll = () => { renderDividends(); renderTables(); renderSummary(); renderCalendar(); renderDay(); };
@@ -348,15 +430,12 @@ $('next').onclick = () => moveMonth(1);
 
 document.querySelector('main').addEventListener('input', e => {
   const box = e.target.closest('.entry');
-  if (!box) return;
+  if (!box || !box.dataset.p) return;
   const p = PLATFORMS.find(x => x.id === box.dataset.p), day = box.dataset.day || null;
   const r = rowsFor(day)[p.id][box.dataset.i];
   r[e.target.dataset.k] = e.target.value;
-  // One exchange rate per currency: copy it to the other stocks in that currency
-  if (e.target.dataset.k === 'fx' && r.currency) rowsFor(day).t212.forEach(o => {
-    if (o.currency && o.currency.slice(0, 2) === r.currency.slice(0, 2)) o.fx = r.fx;
-  });
   commit(day);
+  if (e.target.dataset.k === 'type') return renderAll();
   box.querySelector('.calc').innerHTML = computed(p, r, day);
   renderSummary(); renderCalendar();
 });
@@ -382,25 +461,19 @@ document.querySelector('main').addEventListener('click', async e => {
   renderAll();
 });
 
-$('save').onclick = () => {
-  const day = $('day').value;
-  if (!day || day > today()) return $('msg').textContent = 'Choose today or a past day.';
-  snapshot(day, data.rows);
-  persist(); renderCalendar(); renderDay();
-  $('msg').textContent = 'Saved ' + day;
-};
-
 $('calendar').onclick = e => {
   if (!e.target.dataset.day) return;
   selected = e.target.dataset.day; editing = null;
   renderTables(); renderSummary(); renderDay(); renderCalendar();
 };
 
-// Clears this browser's copy; on reload, data.json is read from the repository again
-$('reset').onclick = async () => {
-  if (!await ask('Delete the data in this browser and reload data.json? Changes you have not downloaded will be lost.')) return;
-  localStorage.removeItem(KEY);
-  location.reload();
+// The artifact has no data.json: Refresh re-reads the copy saved in this browser
+$('refresh').onclick = () => {
+  let text = 'Updated';
+  try { data = JSON.parse(localStorage.getItem(KEY)) || data; tidy(); editing = null; divClear(); renderAll(); }
+  catch { text = 'Could not load'; }
+  $('refresh').textContent = text;
+  setTimeout(() => $('refresh').textContent = 'Refresh', 2000);
 };
 
 // Dividends are only a log: they are not added to value or profit
@@ -483,26 +556,14 @@ $('import').onchange = async e => {
   try {
     const next = JSON.parse(await e.target.files[0].text());
     if (!next.history || !PLATFORMS.every(p => Array.isArray(next.rows?.[p.id]))) throw 0;
-    if (!await ask('Replace the current data with this backup?')) return;
-    data = next; persist(); renderAll();
+    if (!await ask('Replace the current data with this backup?', 'Replace')) return;
+    data = next; tidy(); editing = null; selected = null; persist(); divClear(); $('entries').innerHTML = ''; $('detail').textContent = 'Select a day to see, edit or delete its entries.'; renderAll();
   } catch { $('msg').textContent = 'This file is not a valid backup.'; }
   finally { e.target.value = ''; }
 };
 
-$('day').value = today();
 renderAll();
 
-// Load data.json from the repository when it is newer than this browser's copy
-fetch('data.json', { cache: 'no-store' })
-  .then(res => res.ok ? res.json() : null)
-  .then(file => {
-    if (!file?.history || !PLATFORMS.every(p => Array.isArray(file.rows?.[p.id]))) return;
-    if ((file.updatedAt || 0) <= (data.updatedAt || 0)) return;
-    data = file;
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
-    renderAll();
-  })
-  .catch(() => { $('msg').textContent = 'Could not load data.json.'; });
 </script>
 </body>
 </html>
