@@ -1,0 +1,492 @@
+{
+  "rows": {
+    "t212": [
+      {
+        "pie": "JBanks",
+        "asset": "Barclays",
+        "shares": "44.06196878",
+        "avg": "3.8396",
+        "currency": "GBX (pence)",
+        "price": "409.75",
+        "fx": "",
+        "total": "215.33"
+      },
+      {
+        "pie": "JBanks",
+        "asset": "Citigroup",
+        "shares": "3.02290587",
+        "avg": "73.44",
+        "currency": "USD",
+        "price": "81.50",
+        "total": "316.55"
+      },
+      {
+        "pie": "JBanks",
+        "asset": "HSBA",
+        "shares": "17.92122703",
+        "avg": "10.930",
+        "currency": "GBX (pence)",
+        "price": "928.5",
+        "total": "263.03"
+      },
+      {
+        "pie": "JBanks",
+        "asset": "JPMorgan",
+        "shares": "0.8454353",
+        "avg": "238.49",
+        "currency": "USD",
+        "price": "264.44",
+        "total": "245.75"
+      },
+      {
+        "pie": "External",
+        "asset": "Alphabet",
+        "shares": "0.98406502",
+        "avg": "263.81",
+        "currency": "USD",
+        "price": "291.83",
+        "total": "268.97"
+      },
+      {
+        "pie": "External",
+        "asset": "Take-Two",
+        "shares": "0.70701808",
+        "avg": "190.63",
+        "currency": "USD",
+        "price": "219.27",
+        "total": "139.37"
+      },
+      {
+        "pie": "External",
+        "asset": "Uber",
+        "shares": "1.11910781",
+        "avg": "56.57",
+        "currency": "USD",
+        "price": "60.52",
+        "total": "64.40"
+      },
+      {
+        "pie": "External",
+        "asset": "SoFi",
+        "shares": "15",
+        "avg": "15.87",
+        "currency": "USD",
+        "price": "18.22",
+        "total": "187"
+      },
+      {
+        "pie": "External",
+        "asset": "Gold iShares",
+        "shares": "1.51735031",
+        "avg": "62.83",
+        "currency": "GBX (pence)",
+        "price": "5.395",
+        "total": "99.88"
+      },
+      {
+        "pie": "CP",
+        "asset": "Amazon",
+        "shares": "0.40400555",
+        "avg": "202.37",
+        "currency": "USD",
+        "price": "224.80",
+        "total": "103.38"
+      },
+      {
+        "pie": "CP",
+        "asset": "Apple",
+        "shares": "0.37253783",
+        "avg": "219.68",
+        "currency": "USD",
+        "price": "244.86",
+        "total": "120.17"
+      },
+      {
+        "pie": "CP",
+        "asset": "Meta",
+        "shares": "0.15179977",
+        "avg": "549.30",
+        "currency": "USD",
+        "price": "622.65",
+        "total": "108.10"
+      },
+      {
+        "pie": "CP",
+        "asset": "Microsoft",
+        "shares": "0.20959168",
+        "avg": "390.19",
+        "currency": "USD",
+        "price": "440.19",
+        "total": "91.26"
+      },
+      {
+        "pie": "CP",
+        "asset": "Nvidia",
+        "shares": "0.4447387",
+        "avg": "117.51",
+        "currency": "USD",
+        "price": "129.49",
+        "total": "58.86"
+      },
+      {
+        "pie": "CP",
+        "asset": "Iberdrola",
+        "shares": "3.72329394",
+        "avg": "14.43",
+        "price": "14.43",
+        "total": "88.99"
+      },
+      {
+        "pie": "CP",
+        "asset": "Embraer",
+        "shares": "6.7298732",
+        "avg": "12.63",
+        "currency": "USD",
+        "price": "14.56",
+        "total": "128.80"
+      },
+      {
+        "pie": "CP",
+        "asset": "GE aerospace",
+        "shares": "0.21153262",
+        "avg": "211.79",
+        "currency": "USD",
+        "price": "236.98",
+        "total": "71.08"
+      },
+      {
+        "pie": "CP",
+        "asset": "Diseno Textil",
+        "shares": "1.04773552",
+        "avg": "50.57",
+        "price": "50.57",
+        "total": "62.55"
+      }
+    ],
+    "tr": [
+      {
+        "name": "Main",
+        "rate": "2.75",
+        "deposited": "850",
+        "value": "850"
+      }
+    ],
+    "rh": [
+      {
+        "asset": "Bitcoin ",
+        "qty": "0.01396384",
+        "avg": "70913.32",
+        "value": "648.78"
+      },
+      {
+        "asset": "Ethereum",
+        "qty": "0.13512391",
+        "avg": "2026.55",
+        "value": "200.02"
+      },
+      {
+        "asset": "Cardano",
+        "qty": "270.09",
+        "avg": "0.183455",
+        "value": "31.48"
+      },
+      {
+        "asset": "Ondo",
+        "qty": "100",
+        "avg": "0.257653",
+        "value": "14.30"
+      }
+    ],
+    "via": [
+      {
+        "name": "0x00001",
+        "amount": "144.42",
+        "rate": "9",
+        "start": "2026-11-15",
+        "end": "2027-02-12",
+        "earned": "1.03"
+      },
+      {
+        "name": "0x00002",
+        "end": "2027-02-12",
+        "start": "2026-11-15",
+        "amount": "144.41",
+        "rate": "9",
+        "earned": "1.03"
+      },
+      {
+        "start": "2026-11-15",
+        "end": "2027-02-12",
+        "rate": "9",
+        "amount": "144.41",
+        "name": "0x00003",
+        "earned": "1.03"
+      },
+      {
+        "name": "0x00004",
+        "amount": "144.41",
+        "rate": "9",
+        "start": "2026-11-15",
+        "end": "2027-02-12",
+        "earned": "1.03"
+      },
+      {
+        "type": "Deposit",
+        "name": "Initial cash",
+        "amount": "577.65"
+      }
+    ]
+  },
+  "history": {
+    "2026-12-27": {
+      "value": 4959.8200000000015,
+      "profit": -4.502850441788159,
+      "platforms": {
+        "Trading212": 2633.4700000000007,
+        "Trade Republic": 850,
+        "Robinhood": 894.5799999999999,
+        "Via Invest": 581.77
+      },
+      "rows": {
+        "t212": [
+          {
+            "pie": "JBanks",
+            "asset": "Barclays",
+            "shares": "44.06196878",
+            "avg": "3.8396",
+            "currency": "GBX (pence)",
+            "price": "409.75",
+            "fx": "",
+            "total": "215.33"
+          },
+          {
+            "pie": "JBanks",
+            "asset": "Citigroup",
+            "shares": "3.02290587",
+            "avg": "73.44",
+            "currency": "USD",
+            "price": "81.50",
+            "total": "316.55"
+          },
+          {
+            "pie": "JBanks",
+            "asset": "HSBA",
+            "shares": "17.92122703",
+            "avg": "10.930",
+            "currency": "GBX (pence)",
+            "price": "928.5",
+            "total": "263.03"
+          },
+          {
+            "pie": "JBanks",
+            "asset": "JPMorgan",
+            "shares": "0.8454353",
+            "avg": "238.49",
+            "currency": "USD",
+            "price": "264.44",
+            "total": "245.75"
+          },
+          {
+            "pie": "External",
+            "asset": "Alphabet",
+            "shares": "0.98406502",
+            "avg": "263.81",
+            "currency": "USD",
+            "price": "291.83",
+            "total": "268.97"
+          },
+          {
+            "pie": "External",
+            "asset": "Take-Two",
+            "shares": "0.70701808",
+            "avg": "190.63",
+            "currency": "USD",
+            "price": "219.27",
+            "total": "139.37"
+          },
+          {
+            "pie": "External",
+            "asset": "Uber",
+            "shares": "1.11910781",
+            "avg": "56.57",
+            "currency": "USD",
+            "price": "60.52",
+            "total": "64.40"
+          },
+          {
+            "pie": "External",
+            "asset": "SoFi",
+            "shares": "15",
+            "avg": "15.87",
+            "currency": "USD",
+            "price": "18.22",
+            "total": "187"
+          },
+          {
+            "pie": "External",
+            "asset": "Gold iShares",
+            "shares": "1.51735031",
+            "avg": "62.83",
+            "currency": "GBX (pence)",
+            "price": "5.395",
+            "total": "99.88"
+          },
+          {
+            "pie": "CP",
+            "asset": "Amazon",
+            "shares": "0.40400555",
+            "avg": "202.37",
+            "currency": "USD",
+            "price": "224.80",
+            "total": "103.38"
+          },
+          {
+            "pie": "CP",
+            "asset": "Apple",
+            "shares": "0.37253783",
+            "avg": "219.68",
+            "currency": "USD",
+            "price": "244.86",
+            "total": "120.17"
+          },
+          {
+            "pie": "CP",
+            "asset": "Meta",
+            "shares": "0.15179977",
+            "avg": "549.30",
+            "currency": "USD",
+            "price": "622.65",
+            "total": "108.10"
+          },
+          {
+            "pie": "CP",
+            "asset": "Microsoft",
+            "shares": "0.20959168",
+            "avg": "390.19",
+            "currency": "USD",
+            "price": "440.19",
+            "total": "91.26"
+          },
+          {
+            "pie": "CP",
+            "asset": "Nvidia",
+            "shares": "0.4447387",
+            "avg": "117.51",
+            "currency": "USD",
+            "price": "129.49",
+            "total": "58.86"
+          },
+          {
+            "pie": "CP",
+            "asset": "Iberdrola",
+            "shares": "3.72329394",
+            "avg": "14.43",
+            "price": "14.43",
+            "total": "88.99"
+          },
+          {
+            "pie": "CP",
+            "asset": "Embraer",
+            "shares": "6.7298732",
+            "avg": "12.63",
+            "currency": "USD",
+            "price": "14.56",
+            "total": "128.80"
+          },
+          {
+            "pie": "CP",
+            "asset": "GE aerospace",
+            "shares": "0.21153262",
+            "avg": "211.79",
+            "currency": "USD",
+            "price": "236.98",
+            "total": "71.08"
+          },
+          {
+            "pie": "CP",
+            "asset": "Diseno Textil",
+            "shares": "1.04773552",
+            "avg": "50.57",
+            "price": "50.57",
+            "total": "62.55"
+          }
+        ],
+        "tr": [
+          {
+            "name": "Main",
+            "rate": "2.75",
+            "deposited": "850",
+            "value": "850"
+          }
+        ],
+        "rh": [
+          {
+            "asset": "Bitcoin ",
+            "qty": "0.01396384",
+            "avg": "70913.32",
+            "value": "648.78"
+          },
+          {
+            "asset": "Ethereum",
+            "qty": "0.13512391",
+            "avg": "2026.55",
+            "value": "200.02"
+          },
+          {
+            "asset": "Cardano",
+            "qty": "270.09",
+            "avg": "0.183455",
+            "value": "31.48"
+          },
+          {
+            "asset": "Ondo",
+            "qty": "100",
+            "avg": "0.257653",
+            "value": "14.30"
+          }
+        ],
+        "via": [
+          {
+            "name": "0x00001",
+            "amount": "144.42",
+            "rate": "9",
+            "start": "2026-11-15",
+            "end": "2027-02-12",
+            "earned": "1.03"
+          },
+          {
+            "name": "0x00002",
+            "end": "2027-02-12",
+            "start": "2026-11-15",
+            "amount": "144.41",
+            "rate": "9",
+            "earned": "1.03"
+          },
+          {
+            "start": "2026-11-15",
+            "end": "2027-02-12",
+            "rate": "9",
+            "amount": "144.41",
+            "name": "0x00003",
+            "earned": "1.03"
+          },
+          {
+            "name": "0x00004",
+            "amount": "144.41",
+            "rate": "9",
+            "start": "2026-11-15",
+            "end": "2027-02-12",
+            "earned": "1.03"
+          },
+          {
+            "type": "Deposit",
+            "name": "Initial cash",
+            "amount": "577.65"
+          }
+        ]
+      }
+    }
+  },
+  "dividends": [],
+  "updatedAt": 1798408225964
+}
