@@ -30,9 +30,9 @@ section,#platforms>div{background:var(--card);border:1px solid var(--line);borde
 ul{list-style:none;padding:0;margin:0}
 li i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
 .scroll{overflow-x:auto}
-#calendar{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px;width:max-content;padding:3px}
-#calendar button{padding:0;border:0;border-radius:2px;background:var(--none)}
-#calendar .up{background:var(--up)}#calendar .down{background:var(--down)}#calendar .flat{background:var(--muted)}
+
+
+
 table{width:100%;border-collapse:collapse;margin-bottom:8px}
 th,td{text-align:left;padding:4px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
 th{font-weight:600;font-size:.85rem;color:var(--muted)}
@@ -51,8 +51,8 @@ td::before{content:attr(data-label);color:var(--muted);font-size:.85rem;flex:1}
 td input{width:55%;min-width:0}
 td:last-child{justify-content:flex-end}
 button,.btn,input{min-height:40px}
-#calendar{grid-template-rows:repeat(7,18px);grid-auto-columns:18px}
-#calendar button{min-height:0}
+
+
 }
 :root{--bg:#eef3f1;--line:#e0e8e5;--hero:#10493f}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1413;--card:#14201e;--text:#e8f1ee;--muted:#93a9a3;--line:#263734;--accent:#62d0b8;--none:#22332f;--hero:#123f37}}
@@ -82,12 +82,35 @@ section.stats{background:var(--hero);color:#fff;padding:28px}
 .entry input,.entry select{width:55%;min-width:0}
 select{font:inherit;color:inherit;background:var(--bg);border:0;border-radius:10px;padding:8px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+header>div{display:flex;flex-wrap:wrap;gap:8px}
+header button,header .btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+@media(max-width:700px){header>div{width:100%}header button,header .btn{flex:1 1 auto;font-size:.9rem;padding:7px 10px}}
+:root{--c:13px}
+.cal{display:flex;gap:6px}.cal .scroll{flex:1;min-width:0}
+
+
+
+
+
+@media(max-width:700px){:root{--c:18px}}
+.month{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:380px}
+.month button{font-size:1.3rem;min-width:44px}.month button:disabled{opacity:.3;cursor:default}
+#monthSum{text-align:center;max-width:380px}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:380px}
+#calendar span{text-align:center;font-size:.75rem;color:var(--muted)}
+#calendar button{padding:0;aspect-ratio:1;min-height:0;min-width:0;border:2px solid transparent;border-radius:10px;background:var(--none);font-size:.85rem}
+#calendar .we{background:transparent;border-color:var(--none)}
+#calendar .up,#calendar .down,#calendar .flat{color:#fff}
+#calendar .up{background:var(--up)}#calendar .down{background:var(--down)}#calendar .flat{background:#73827e}
+#calendar .now{border-color:var(--accent)}#calendar .sel{border-color:var(--text)}
+#calendar button:disabled{opacity:.35;cursor:default}
 </style>
 </head>
 <body>
 <header>
   <h1>Investments</h1>
   <div>
+    <button id="reset">Reset</button>
     <button id="export">Download data.json</button>
     <label class="btn">Import data<input type="file" id="import" accept=".json" hidden></label>
   </div>
@@ -104,7 +127,9 @@ select{font:inherit;color:inherit;background:var(--bg);border:0;border-radius:10
       <h2>Daily performance</h2>
       <p class="hint">Update your values, then save the day. Colour shows the change in profit since the previous saved day, so new deposits do not count as gains.</p>
       <p><input type="date" id="day" aria-label="Day"> <button id="save" class="primary">Save day</button> <span id="msg" role="status"></span></p>
-      <div class="scroll" id="calScroll"><div id="calendar"></div></div>
+      <div class="month"><button id="prev" aria-label="Previous month">&lsaquo;</button><b id="monthName"></b><button id="next" aria-label="Next month">&rsaquo;</button></div>
+      <p id="monthSum" class="hint"></p>
+      <div id="calendar"></div>
       <p id="detail" class="hint">Select a day to see, edit or delete its entries.</p><div id="entries"></div>
     </div>
   </section>
@@ -132,17 +157,22 @@ const has = v => v !== undefined && v !== '';
 // cols: [key, label, input type]. calc returns invested, value and realised profit
 const PLATFORMS = [
   { id: 't212', name: 'Trading212', color: '#2f80c9',
-    cols: [['pie','Pie','text'],['asset','Stock / ETF','text'],['shares','Shares','number'],['avg','Average price, all shares (EUR)','number'],['value','Current value (EUR)','number']],
-    calc: r => ({ invested: num(r.avg), value: num(r.value) }) },
+    cols: [['pie','Pie','text'],['asset','Stock / ETF','text'],['shares','Shares','number'],['avg','Average price per share (EUR)','number'],['currency','Asset currency','select',['EUR','USD','GBP','GBX (pence)']],['price','Current price per share (asset currency)','number'],['fx','EUR for 1 USD or 1 GBP','number'],['total','Value in EUR (optional, overrides)','number']],
+    calc: r => {
+      const pence = r.currency === 'GBX (pence)';
+      const rate = !r.currency || r.currency === 'EUR' ? 1 : num(r.fx);
+      return { invested: num(r.shares) * num(r.avg),
+        value: has(r.total) ? num(r.total) : num(r.shares) * num(r.price) / (pence ? 100 : 1) * rate };
+    } },
   { id: 'tr', name: 'Trade Republic', color: '#d99a2b',
     cols: [['name','Wallet','text'],['rate','Annual rate (%)','number'],['deposited','Deposited (EUR)','number'],['value','Current value (EUR)','number']],
     calc: r => ({ invested: num(r.deposited), value: num(r.value) }),
     extra: ['Yearly interest (est.)', r => eur(num(r.value) * num(r.rate) / 100)] },
   { id: 'rh', name: 'Robinhood', color: '#8a63c7',
-    cols: [['asset','Crypto','text'],['qty','Quantity','number'],['avg','Average price (EUR)','number'],['price','Current price (EUR)','number']],
-    calc: r => ({ invested: num(r.qty) * num(r.avg), value: num(r.qty) * num(r.price) }) },
+    cols: [['asset','Crypto','text'],['qty','Quantity','number'],['avg','Avg cost (EUR)','number'],['value','Value (EUR)','number']],
+    calc: r => ({ invested: num(r.qty) * num(r.avg), value: has(r.value) ? num(r.value) : num(r.qty) * num(r.price) }) },
   { id: 'via', name: 'Via Invest', color: '#1f9e89',
-    cols: [['type','Type','select'],['name','Security','text'],['amount','Amount (EUR)','number'],['rate','Annual rate (%)','number'],['start','Start','date'],['end','End','date'],['earned','Earned (EUR)','number']],
+    cols: [['type','Type','select',['Investment','Deposit']],['name','Security','text'],['amount','Amount (EUR)','number'],['rate','Annual rate (%)','number'],['start','Start','date'],['end','End','date'],['earned','Earned (EUR)','number']],
     calc: (r, day) => {
       // Deposits are your money. Investments reuse it, so they only add their profit
       if (r.type === 'Deposit') return { invested: num(r.amount), value: num(r.amount) };
@@ -165,7 +195,7 @@ const $ = id => document.getElementById(id);
 
 let selected = null, editing = null; // editing: { day, p, i }, day null = platform section
 const rowsFor = day => !day || day === today() ? data.rows : data.history[day]?.rows;
-const blank = r => !Object.entries(r).some(([k, v]) => k !== 'type' && v !== '');
+const blank = r => !Object.entries(r).some(([k, v]) => k !== 'type' && k !== 'currency' && v !== '');
 for (const k in data.rows) data.rows[k] = data.rows[k].filter(r => !blank(r));
 
 function totals(p, day = today(), rows = data.rows) {
@@ -195,15 +225,19 @@ function commit(day) {
 
 function computed(p, r, day) {
   const c = p.calc(r, day || today());
+  if (p.id === 'rh' || p.id === 't212') {
+    const ret = c.value - c.invested;
+    return `Invested ${eur(c.invested)}, value ${eur(c.value)}<br>Total return ${signed(ret)} (${c.invested ? (ret / c.invested * 100).toFixed(2) : '0.00'}%)`;
+  }
   return (p.extra ? `${p.extra[0]}: ${p.extra[1](r)}<br>` : '') +
     (p.id === 'via' && r.type !== 'Deposit' ? `Profit ${signed(c.value)}` : `Invested ${eur(c.invested)}, value ${eur(c.value)}, profit ${signed(c.value - c.invested + (c.realised || 0))}`);
 }
 
 function form(p, i, day) {
   const r = rowsFor(day)[p.id][i];
-  return `<div class="entry" data-p="${p.id}" data-i="${i}" data-day="${day || ''}">${p.cols.map(([k, label, type]) =>
+  return `<div class="entry" data-p="${p.id}" data-i="${i}" data-day="${day || ''}">${p.cols.map(([k, label, type, options]) =>
     `<label><span>${label}</span>${type === 'select'
-      ? `<select data-k="${k}">${['Investment', 'Deposit'].map(o => `<option${r[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`
+      ? `<select data-k="${k}">${options.map(o => `<option${r[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`
       : `<input type="${type}" ${type === 'number' ? 'step="any"' : ''} data-k="${k}" value="${esc(r[k])}">`}</label>`).join('')}
     <p class="hint calc">${computed(p, r, day)}</p><button data-done class="primary">Done</button></div>`;
 }
@@ -253,25 +287,46 @@ function change(day) {
   return prev ? data.history[day].profit - data.history[prev].profit : null;
 }
 
+let month = today().slice(0, 7);
 function renderCalendar() {
-  const d = new Date(); d.setHours(12);
-  d.setDate(d.getDate() - 364 - ((d.getDay() + 6) % 7)); // start on a Monday, one year back
-  let html = '';
-  for (let key = d.toLocaleDateString('en-CA'); key <= today(); d.setDate(d.getDate() + 1), key = d.toLocaleDateString('en-CA')) {
+  const [y, m] = month.split('-').map(Number);
+  const first = new Date(y, m - 1, 1, 12);
+  const oldest = Object.keys(data.history).sort()[0]?.slice(0, 7);
+  let html = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(n => `<span>${n}</span>`).join('') +
+    '<i></i>'.repeat((first.getDay() + 6) % 7);
+  let total = 0, counted = 0;
+  for (let n = 1; n <= new Date(y, m, 0).getDate(); n++) {
+    const key = `${month}-${String(n).padStart(2, '0')}`;
     const c = data.history[key] ? change(key) : undefined;
-    const cls = c === undefined ? '' : c === null || Math.abs(c) < 0.005 ? 'flat' : c > 0 ? 'up' : 'down';
-    html += `<button class="${cls}" data-day="${key}" title="${key}" aria-label="${key}"></button>`;
+    if (typeof c === 'number') { total += c; counted++; }
+    const cls = [c === undefined ? '' : c === null || Math.abs(c) < 0.005 ? 'flat' : c > 0 ? 'up' : 'down',
+      new Date(y, m - 1, n, 12).getDay() % 6 === 0 ? 'we' : '', key === today() ? 'now' : '', key === selected ? 'sel' : ''].join(' ');
+    html += `<button class="${cls}" data-day="${key}" aria-label="${key}"${key > today() ? ' disabled' : ''}>${n}</button>`;
   }
   $('calendar').innerHTML = html;
-  $('calScroll').scrollLeft = 9999;
+  $('monthName').textContent = first.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+  $('monthSum').innerHTML = counted ? `Month change ${signed(total)}` : 'No changes recorded this month.';
+  $('prev').disabled = !oldest || month <= oldest;
+  $('next').disabled = month >= today().slice(0, 7);
 }
+function moveMonth(step) {
+  const [y, m] = month.split('-').map(Number);
+  month = new Date(y, m - 1 + step, 1, 12).toLocaleDateString('en-CA').slice(0, 7);
+  renderCalendar();
+}
+$('prev').onclick = () => moveMonth(-1);
+$('next').onclick = () => moveMonth(1);
 
-document.querySelector('main').addEventListener('change', e => {
+document.querySelector('main').addEventListener('input', e => {
   const box = e.target.closest('.entry');
   if (!box) return;
   const p = PLATFORMS.find(x => x.id === box.dataset.p), day = box.dataset.day || null;
   const r = rowsFor(day)[p.id][box.dataset.i];
   r[e.target.dataset.k] = e.target.value;
+  // One exchange rate per currency: copy it to the other stocks in that currency
+  if (e.target.dataset.k === 'fx' && r.currency) rowsFor(day).t212.forEach(o => {
+    if (o.currency && o.currency.slice(0, 2) === r.currency.slice(0, 2)) o.fx = r.fx;
+  });
   commit(day);
   box.querySelector('.calc').innerHTML = computed(p, r, day);
   renderSummary(); renderCalendar();
@@ -309,7 +364,14 @@ $('save').onclick = () => {
 $('calendar').onclick = e => {
   if (!e.target.dataset.day) return;
   selected = e.target.dataset.day; editing = null;
-  renderTables(); renderSummary(); renderDay();
+  renderTables(); renderSummary(); renderDay(); renderCalendar();
+};
+
+// Clears this browser's copy; on reload, data.json is read from the repository again
+$('reset').onclick = async () => {
+  if (!await ask('Delete the data in this browser and reload data.json? Changes you have not downloaded will be lost.')) return;
+  localStorage.removeItem(KEY);
+  location.reload();
 };
 
 $('export').onclick = async () => {
